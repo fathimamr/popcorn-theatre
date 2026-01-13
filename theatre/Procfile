@@ -1,1 +1,1 @@
-web: gunicorn TheatreTicketBokking.wsgi
+web: gunicorn theatre.wsgi
