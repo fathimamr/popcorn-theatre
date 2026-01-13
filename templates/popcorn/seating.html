@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre - Reordered Tiered Seat Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Variables and Reset --- */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+
+            /* Seat Colors */
+            --color-booked: #d9534f;   /* Red */
+            --color-vacant: #5cb85c;   /* Green */
+            --color-selected: #0275d8; /* Blue */
+
+            --seat-size: 24px;
+            --row-gap: 8px;
+            --aisle-gap: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* --- Top Section: Header & Show Selection --- */
+        .top-bar {
+            background-color: var(--secondary-bg);
+            padding: 15px 5%;
+            border-bottom: 1px solid #333;
+        }
+
+        .movie-info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .movie-info-header i {
+            color: var(--text-light);
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        .movie-info-header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--accent-yellow);
+        }
+        .movie-info-header p {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        /* Date/Time Selection */
+        .showtime-selector {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding-bottom: 10px;
+            white-space: nowrap;
+        }
+
+        .time-box {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .time-box.selected {
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+            border-color: var(--accent-yellow);
+            font-weight: 700;
+        }
+        .time-box span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+        .time-box.selected span {
+            color: var(--primary-bg);
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            padding: 30px 5% 100px; /* Padding for fixed footer */
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* --- Screen Area --- */
+        .screen-area {
+            margin-bottom: 30px;
+        }
+        .screen {
+            width: 80%;
+            height: 30px;
+            background: linear-gradient(to bottom, #cccccc, #888888);
+            margin: 0 auto;
+            border-radius: 0 0 50% 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            line-height: 30px;
+        }
+        .screen-text {
+            font-size: 12px;
+            margin-top: 5px;
+            color: var(--text-gray);
+        }
+
+        /* --- Seating Tiers --- */
+        .seating-tier {
+            margin-bottom: 40px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .tier-label {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .tier-label span {
+            color: var(--accent-yellow);
+            margin-left: 10px;
+            font-size: 16px;
+        }
+
+        /* --- Seat Map Styles --- */
+        .seat-map-container {
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .seat-map {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: max-content;
+            margin: 0 auto;
+        }
+        .row {
+            display: flex;
+            margin-bottom: var(--row-gap);
+            gap: 4px; /* Small gap between seats */
+        }
+        .row-label {
+            width: 20px;
+            font-weight: 700;
+            margin-right: 10px;
+            color: var(--text-gray);
+            line-height: var(--seat-size);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        /* Seat Styling */
+        .seat {
+            width: var(--seat-size);
+            height: var(--seat-size);
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s;
+        }
+        .seat:hover:not(.booked) {
+            transform: scale(1.1);
+        }
+        .vacant { background-color: var(--color-vacant); }
+        .booked { background-color: var(--color-booked); opacity: 0.6; cursor: not-allowed; }
+        .selected { background-color: var(--color-selected); border: 2px solid var(--accent-yellow); }
+        .space { width: var(--aisle-gap); }
+
+        /* --- Legend --- */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 15px;
+            border-top: 1px solid #333;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+        .legend-box {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+
+        /* --- Checkout Footer (Fixed at the bottom) --- */
+        .checkout-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2a2a2a;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+        .summary-text {
+            text-align: left;
+            font-size: 16px;
+        }
+        .summary-text .total {
+            color: var(--accent-yellow);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .btn-checkout {
+            padding: 15px 30px;
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="movie-info-header">
+            <i class="fas fa-arrow-left"></i>
+            <div>
+                <h1>{{ movie.title }}</h1>
+<p>
+    Popcorn City Centre |
+    {{ show.show_date }} |
+    {{ show.time }}
+
+</p>
+
+
+            </div>
+
+        </div>
+
+
+    </header>
+
+    <main class="main-content">
+        <div class="screen-area">
+            <div class="screen">SCREEN</div>
+            <p class="screen-text">All eyes this way please</p>
+        </div>
+
+        <div class="seating-tier">
+            <div class="tier-label">
+                STANDARD CIRCLE
+                <span>₹ 200</span>
+            </div>
+            <div class="seat-map-container">
+                <div class="seat-map">
+                    <div class="row">
+                        <div class="row-label">B</div>
+                        <div class="seat vacant" id="B1"></div>
+                        <div class="seat vacant" id="B2"></div>
+                        <div class="seat vacant" id="B3"></div>
+                        <div class="seat vacant" id="B4"></div>
+                        <div class="seat vacant" id="B5"></div>
+                        <div class="space"></div>
+                        <div class="seat vacant" id="B6"></div>
+                        <div class="seat vacant" id="B7"></div>
+                        <div class="seat vacant" id="B8"></div>
+                        <div class="seat vacant" id="B9"></div>
+                        <div class="seat vacant" id="B10"></div>
+                        <div class="seat vacant" id="B11"></div>
+                        <div class="space"></div>
+                        <div class="seat vacant" id="B12"></div>
+                        <div class="seat vacant" id="B13"></div>
+                        <div class="seat vacant" id="B14"></div>
+                        <div class="seat vacant" id="B15"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="row-label">C</div>
+                        <div class="seat vacant" id="C1"></div>
+                        <div class="seat vacant" id="C2"></div>
+                        <div class="seat vacant" id="C3"></div>
+                        <div class="seat vacant" id="C4"></div>
+                        <div class="seat vacant" id="C5"></div>
+                        <div class="space"></div>
+                        <div class="seat vacant" id="C6"></div>
+                        <div class="seat vacant" id="C7"></div>
+                        <div class="seat vacant" id="C8"></div>
+                        <div class="seat vacant" id="C9"></div>
+                        <div class="seat vacant" id="C10"></div>
+                        <div class="seat vacant" id="C11"></div>
+                        <div class="space"></div>
+                        <div class="seat vacant" id="C12"></div>
+                        <div class="seat vacant" id="C13"></div>
+                        <div class="seat vacant" id="C14"></div>
+                        <div class="seat vacant" id="C15"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="row-label">H</div>
+                        <div class="seat vacant" id="H1"></div>
+                        <div class="seat vacant" id="H2"></div>
+                        <div class="seat vacant" id="H3"></div>
+                        <div class="seat vacant" id="H4"></div>
+                        <div class="seat vacant" id="H5"></div>
+                        <div class="space"></div>
+                        <div class="seat vacant" id="H6"></div>
+                        <div class="seat vacant" id="H7"></div>
+                        <div class="seat vacant" id="H8"></div>
+                        <div class="seat vacant" id="H9"></div>
+                        <div class="seat vacant" id="H10"></div>
+                        <div class="seat vacant" id="H11"></div>
+                        <div class="space"></div>
+                        <div class="seat vacant" id="H12"></div>
+                        <div class="seat vacant" id="H13"></div>
+                        <div class="seat vacant" id="H14"></div>
+                        <div class="seat vacant" id="H15"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="seating-tier">
+            <div class="tier-label">
+                PREMIUM SOFA
+                <span>₹ 350</span>
+            </div>
+            <div class="seat-map-container">
+                <div class="seat-map">
+                    <div class="row">
+                        <div class="row-label">I</div>
+                        <div class="seat vacant" id="I1"></div>
+                        <div class="seat vacant" id="I2"></div>
+                        <div class="seat vacant" id="I3"></div>
+                        <div class="seat vacant" id="I4"></div>
+                        <div class="space" style="width: var(--aisle-gap);"></div>
+                        <div class="seat vacant" id="I5"></div>
+                        <div class="seat vacant" id="I6"></div>
+                        <div class="seat vacant" id="I7"></div>
+                        <div class="seat vacant" id="I8"></div>
+                    </div>
+
+                     <div class="row">
+                        <div class="row-label">J</div>
+                        <div class="seat vacant" id="J1"></div>
+                        <div class="seat vacant" id="J2"></div>
+                        <div class="seat vacant" id="J3"></div>
+                        <div class="seat vacant" id="J4"></div>
+                        <div class="space" style="width: var(--aisle-gap);"></div>
+                        <div class="seat vacant" id="J5"></div>
+                        <div class="seat vacant" id="J6"></div>
+                        <div class="seat vacant" id="J7"></div>
+                        <div class="seat vacant" id="J8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-box vacant"></div> Available
+            </div>
+            <div class="legend-item">
+                <div class="legend-box selected"></div> Selected
+            </div>
+            <div class="legend-item">
+                <div class="legend-box booked"></div> Sold
+            </div>
+        </div>
+    </main>
+
+    <div class="checkout-footer">
+        <div class="summary-text">
+            <p>Selected: <strong id="selected-count">0</strong> seats (<span id="selected-seats-list">None</span>)</p>
+            <p class="total">Grand total: <span id="total-price">₹0.00</span></p>
+        </div>
+       <form method="post" action="{% url 'payment_method' %}" id="paymentForm">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="show_id" value="{{ show.id }}">
+    <input type="hidden" name="movie_title" value="{{ movie.title }}">
+    <input type="hidden" name="show_date" value="{{ show.show_date }}">
+    <input type="hidden" name="show_time" value="{{ show.time }}">
+    <input type="hidden" name="selected_seats" id="selected-seats-input">
+    <input type="hidden" name="total_amount" id="total-amount-input">
+
+    <button type="submit" class="btn-checkout" id="continueBtn" disabled>
+    <i class="fas fa-money-check-alt"></i> Continue
+</button>
+
+</form>
+
+    </div>
+
+    <script>
+        const seatMapContainer = document.querySelector('.main-content');
+        const selectedCount = document.getElementById('selected-count');
+        const totalPriceEl = document.getElementById('total-price');
+        const selectedSeatsList = document.getElementById('selected-seats-list');
+
+        // Define prices for tiers, reflecting the new row arrangement (B-H are standard, I-J are premium)
+        const seatPrices = {
+            // Standard Circle (Closer to screen)
+            'B': 200,
+            'C': 200,
+            'H': 200,
+
+            // Premium Sofa (Further back)
+            'I': 350,
+            'J': 350
+        };
+
+        // Function to update the summary footer
+        function updateSelectedCount() {
+    const selectedSeats = document.querySelectorAll('.seat.selected');
+    let total = 0;
+
+    const selectedIds = Array.from(selectedSeats).map(seat => {
+        const rowLabel = seat.id.charAt(0);
+        const price = seatPrices[rowLabel] || 200;
+        total += price;
+        return seat.id;
+    });
+
+    selectedSeatsList.innerText = selectedIds.join(', ') || 'None';
+    selectedCount.innerText = selectedSeats.length;
+    totalPriceEl.innerText = '₹' + total.toFixed(2);
+
+    // ✅ Enable / disable button
+    document.getElementById("continueBtn").disabled = selectedSeats.length === 0;
+}
+
+
+        // Add event listener to handle seat clicking
+        seatMapContainer.addEventListener('click', (e) => {
+            const seat = e.target.closest('.seat');
+
+            if (seat && !seat.classList.contains('booked')) {
+                seat.classList.toggle('selected');
+                updateSelectedCount();
+            }
+        });
+
+        // Initialize the count when the page loads
+        document.addEventListener('DOMContentLoaded', updateSelectedCount);
+
+
+        function updateHiddenInputs() {
+    document.getElementById('selected-seats-input').value =
+        document.getElementById('selected-seats-list').innerText;
+
+    document.getElementById('total-amount-input').value =
+        document.getElementById('total-price').innerText.replace('₹', '');
+}
+
+seatMapContainer.addEventListener('click', updateHiddenInputs);
+document.addEventListener('DOMContentLoaded', updateHiddenInputs);
+
+
+    // Seats already booked from backend
+    const bookedSeats = {{ booked_seats|safe }};
+
+    // Mark booked seats as red and disable them
+    bookedSeats.forEach(seatId => {
+        const seat = document.getElementById(seatId.trim());
+        if (seat) {
+            seat.classList.remove('vacant');
+            seat.classList.add('booked');
+        }
+    });
+const paymentForm = document.getElementById("paymentForm");
+
+    paymentForm.addEventListener("submit", function (e) {
+        const selectedSeats = document.querySelectorAll(".seat.selected");
+
+        if (selectedSeats.length === 0) {
+            e.preventDefault(); // ❌ stop form submit
+            alert("Please select at least one seat to continue.");
+        }
+    });
+
+    </script>
+
+</body>
+</html>

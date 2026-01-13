@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Popcorn Theatre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Variables and Reset --- */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* --- Top Navigation Bar (Minimal for this page) --- */
+        .top-nav {
+            background-color: rgba(0, 0, 0, 0.5); /* Slightly transparent */
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute; /* Position over the hero image */
+            width: 100%;
+            z-index: 1000;
+        }
+        .nav-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+        .nav-search i {
+            font-size: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* --- Hero Section (Background Image) --- */
+        .hero-section {
+            position: relative;
+            height: 700px; /* Adjust height as needed */
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/039/626/628/small/ai-generated-gourmet-popcorn-in-yellow-bucket-perfect-movie-theater-snack-generated-by-ai-free-photo.jpg'); /* Replace with your hero image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--primary-bg) 0%, rgba(0, 0, 0, 0.4) 30%, rgba(0, 0, 0, 0.6) 70%, var(--primary-bg) 100%);
+            /* Darken image slightly, and fade to primary-bg at top/bottom */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 5%;
+        }
+
+        .hero-title {
+            font-size: 60px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+        .hero-title span {
+            color: var(--accent-yellow);
+            margin-right: 15px;
+        }
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+
+        .btn-view-showtimes {
+            display: inline-block;
+            padding: 18px 45px;
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+            font-size: 22px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-view-showtimes:hover {
+            background-color: #e5b000;
+            transform: translateY(-3px);
+        }
+
+        /* --- Main Content Section --- */
+        .main-content {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-image: url('https://offloadmedia.feverup.com/secretatlanta.co/wp-content/uploads/2025/01/09095000/shutterstock_2347856967-1024x683.jpg'); /* Replace with your hero image */
+            background-size: cover;
+            background-position: center;
+
+        }
+
+        /* --- Promotions and Features Grid --- */
+        .section-title {
+            font-size: 38px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-light);
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .promo-card {
+            background-color: var(--secondary-bg);
+            opacity: 0.9;
+            border-radius: 12px;
+            overflow: hidden; /* Ensure image fits */
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .promo-image {
+            width: 100%;
+            height: 200px; /* Fixed height for promo images */
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--accent-yellow); /* Separator */
+        }
+
+        .promo-content {
+            padding: 25px;
+        }
+
+        .promo-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .promo-content p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #1a1a1a; /* Slightly different background */
+           opacity: 0.9;
+            border-radius: 12px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        .about-section .section-title {
+            margin-bottom: 20px;
+        }
+        .about-section p {
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--text-gray);
+            padding: 0 5%;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            padding: 30px 5%;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-gray);
+            border-top: 1px solid #333;
+            background-color: var(--secondary-bg);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            .hero-subtitle {
+                font-size: 20px;
+            }
+            .section-title {
+                font-size: 30px;
+            }
+            .top-nav {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 10px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 36px;
+            }
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            .btn-view-showtimes {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-logo">🍿 POPCORN</div>
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#">Bookings</a>
+            <a href="#">About Us</a>
+        </div>
+        <div class="nav-search">
+            <i class="fas fa-search"></i>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title"><span>🍿</span> POPCORN</h1>
+            <p class="hero-subtitle">Experience Cinema, Elevated. Your destination for the ultimate movie night.</p>
+
+            {% if user.is_authenticated %}
+              <a href="{% url 'home' %}" class="btn-view-showtimes">
+            {% else %}
+              <a href="{% url 'login' %}?next={% url 'home' %}" class="btn-view-showtimes">
+            {% endif %}<i class="fas fa-ticket-alt"></i> View Showtimes
+              </a>
+
+
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <h2 class="section-title">Exclusive Offers & Amenities</h2>
+
+        <div class="promo-grid">
+
+            <div class="promo-card">
+                <div class="promo-image" style="background-image: url('https://media.gettyimages.com/id/1128053933/photo/salesman-at-a-grocery-store-holding-a-loyalty-program-card-up-front.jpg?s=612x612&w=0&k=20&c=p09yxkW77YjA3KTJH2D-Ga3xWspMZ93LnqUFSblwcMo=');"></div>
+                <div class="promo-content">
+                    <h3>Popcorn Perks Loyalty</h3>
+                    <p>Join our loyalty program and earn points on every ticket and snack. Unlock exclusive discounts!</p>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-image" style="background-image: url('https://www.shutterstock.com/shutterstock/photos/2637433987/display_1500/stock-photo-indian-man-and-woman-watching-a-movie-in-a-theatre-sitting-on-premium-recliner-seats-in-the-last-2637433987.jpg');"></div>
+                <div class="promo-content">
+                    <h3>Luxury Recliner Seating</h3>
+                    <p>Indulge in our plush, spacious recliners. Elevate your comfort for the ultimate viewing experience.</p>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-image" style="background-image: url('https://media.gettyimages.com/id/1488300628/photo/young-happy-family-with-popcorn-and-drinks-in-movie-theatre.jpg?s=612x612&w=0&k=20&c=THaLZ_gMbDifXXlU_3aBsMs63xgA-z0PPNqWS9Q2gTk=');"></div>
+                <div class="promo-content">
+                    <h3>Family Fiesta Deals</h3>
+                    <p>Special packages for families every Tuesday! Great movies, great food, unbeatable prices.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="about-section">
+            <h2 class="section-title">Discover Popcorn Theatre</h2>
+            <p>
+                Popcorn Theatre is more than just a cinema; it's an immersive world where stories come to life. We pride ourselves on offering cutting-edge 4K projection, breathtaking Dolby Atmos sound, and a curated selection of films from blockbusters to indie gems. Our comfortable, modern auditoriums are designed for your maximum enjoyment. Join us for an unforgettable cinematic adventure!
+            </p>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 Popcorn Theatre. All rights reserved.
+    </footer>
+
+</body>
+</html>

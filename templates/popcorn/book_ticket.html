@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre - Book Tickets</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: 15px 30px;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-yellow);
+        }
+
+        .main-content {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .booking-summary-container {
+            display: flex;
+            gap: 40px;
+            background-color: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .movie-info-panel {
+            max-width: 350px;
+        }
+
+        .movie-poster-large {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .movie-info-panel h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .synopsis {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .show-details-panel {
+            flex: 1;
+        }
+
+        .show-details-panel h3 {
+            color: var(--accent-yellow);
+            margin-bottom: 25px;
+        }
+
+        .detail-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .detail-list li {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .detail-list i {
+            width: 25px;
+            color: var(--accent-yellow);
+            margin-right: 15px;
+        }
+
+        .label {
+            width: 140px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        .btn-select-seats {
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 700;
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .btn-select-seats:hover {
+            background-color: #e5b000;
+        }
+
+        @media (max-width: 900px) {
+            .booking-summary-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🍿 POPCORN</div>
+</header>
+
+<main class="main-content">
+
+    <div class="booking-summary-container">
+
+        <!-- LEFT: MOVIE INFO -->
+        <div class="movie-info-panel">
+            <div class="movie-poster-large"
+                 style="background-image: url('{{ movie.poster }}');"></div>
+
+            <h2>{{ movie.title }}</h2>
+
+            <p class="synopsis">
+                {{ movie.description }}
+            </p>
+        </div>
+
+        <!-- RIGHT: SHOW DETAILS -->
+        <div class="show-details-panel">
+
+            <h3>Booking Confirmation Details</h3>
+
+            <ul class="detail-list">
+                <li>
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="label">Date:</span>
+                    <span>{{ show.show_date|date:"l, d M Y" }}</span>
+                </li>
+
+                <li>
+                    <i class="fas fa-clock"></i>
+                    <span class="label">Time:</span>
+                    <span>{{ show.time }}</span>
+                </li>
+
+                <li>
+                    <i class="fas fa-video"></i>
+                    <span class="label">Show Type:</span>
+                    <span>{{ show.category }}</span>
+                </li>
+
+                <li>
+                    <i class="fas fa-film"></i>
+                    <span class="label">Duration:</span>
+                    <span>{{ movie.duration }}</span>
+                </li>
+
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="label">Location:</span>
+                    <span>Popcorn City Centre</span>
+                </li>
+            </ul>
+
+           <br><br>
+           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="{% url 'seating' show.id %}" class="btn-select-seats">
+            <i class="fas fa-chair"></i> PROCEED TO SEAT SELECTION
+            </a>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre - Logged Out</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Variables and Reset --- */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+            --color-info: #17a2b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- Logout Confirmation Box --- */
+        .logout-box {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--secondary-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            margin: 20px;
+        }
+
+        /* --- Header --- */
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .logout-icon {
+            font-size: 55px;
+            color: var(--color-info);
+            margin-bottom: 20px;
+        }
+
+        .logout-box h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .logout-box p {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* --- Action Buttons --- */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: block;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        /* Sign In Button */
+        .btn-signin {
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+        }
+        .btn-signin:hover {
+            opacity: 0.9;
+        }
+
+        /* Home Button (Secondary action) */
+        .btn-home {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid #444;
+        }
+        .btn-home:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logout-box">
+
+        <div class="logo">🍿 POPCORN</div>
+
+        <div class="logout-icon">
+            <i class="fas fa-sign-out-alt"></i>
+        </div>
+
+        <h1>You Have Logged Out</h1>
+
+        <p>
+            For your security, your session has been successfully terminated. You can safely close this browser window.
+        </p>
+
+        <div class="action-buttons">
+            <a href="{% url 'login' %}" class="btn btn-signin">
+                <i class="fas fa-user"></i> Log In Again
+            </a>
+
+            <a href="{% url 'landing_page' %}" class="btn btn-home">
+                <i class="fas fa-arrow-left"></i> Continue Browsing
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

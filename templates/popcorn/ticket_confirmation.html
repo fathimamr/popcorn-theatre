@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre - Booking Confirmed!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Variables and Reset --- */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+            --color-success: #5cb85c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Ticket Container --- */
+        .ticket-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--secondary-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 40px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Perforated Edge Effect (Dashed Border) --- */
+        .ticket-body {
+            padding: 30px;
+            border-bottom: 4px dashed #333;
+            position: relative;
+        }
+        .ticket-body::before, .ticket-body::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-bg);
+            border-radius: 50%;
+            bottom: -10px;
+        }
+        .ticket-body::before {
+            left: -10px;
+        }
+        .ticket-body::after {
+            right: -10px;
+        }
+
+        /* --- Header / Success Message --- */
+        .ticket-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        .ticket-header .icon {
+            font-size: 50px;
+            color: var(--color-success);
+            margin-bottom: 10px;
+        }
+        .ticket-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--color-success);
+            margin-bottom: 5px;
+        }
+        .ticket-header p {
+            font-size: 16px;
+            color: var(--text-gray);
+        }
+
+        /* --- Movie Details --- */
+        .movie-details {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .movie-details h2 {
+            font-size: 32px;
+            color: var(--text-light);
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .movie-details .tagline {
+            color: var(--accent-yellow);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Core Info Grid --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+            padding-top: 10px;
+        }
+        .info-block {
+            padding: 10px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+        }
+        .info-block .label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+        .info-block .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        /* --- QR Code & Footer --- */
+        .ticket-footer {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .qr-code-area {
+            background-color: var(--text-light);
+            padding: 15px;
+            display: inline-block;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .qr-code-area img {
+            width: 150px;
+            height: 150px;
+        }
+
+        .booking-id {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            margin-bottom: 15px;
+        }
+
+        .instructions {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .btn-home {
+            display: block;
+            width: 80%;
+            margin: 25px auto 0;
+            padding: 15px;
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Responsive adjustments for the grid */
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticket-container">
+
+        <div class="ticket-body">
+            <div class="ticket-header">
+                <div class="icon"><i class="fas fa-check-circle"></i></div>
+                <h1>BOOKING CONFIRMED!</h1>
+                <p>Enjoy your movie experience at Popcorn Theatre.</p>
+            </div>
+
+            <div class="tagline">
+    {{ booking.show.show_date }} | {{ booking.show.time }}
+</div>
+
+
+            <div class="info-grid">
+                <div class="info-block">
+                    <span class="label">Tickets</span>
+                   <span class="value">{{ booking.seat_count }}</span>
+
+                </div>
+                <div class="info-block">
+                    <span class="label">Location</span>
+                    <span class="value">Popcorn, City Centre</span>
+                </div>
+                <div class="info-block">
+                    <span class="label">Seats</span>
+                    <span class="value">{{ booking.seats }}</span>
+
+                </div>
+                <div class="info-block" style="grid-column: span 3;">
+                    <span class="label">Total Paid Amount</span>
+                    <span class="value" style="color: var(--color-success);">
+    ₹ {{ booking.amount_paid }}
+</span>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="ticket-footer">
+            <div class="qr-code-area">
+                <img src="https://via.placeholder.com/150/FFC300/121212?text=QR+CODE" alt="QR Code for Entry">
+            </div>
+
+            <div class="booking-id">
+                Booking ID: {{ booking.booking_id }}
+            </div>
+
+            <p class="instructions">
+                Scan the QR code at the entrance kiosk. Please arrive 15 minutes before showtime.
+            </p>
+
+            <a href="{% url 'home' %}" class="btn-home">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

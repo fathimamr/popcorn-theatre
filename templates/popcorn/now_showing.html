@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre - Now Showing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Variables and Reset --- */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        /* --- Header / Navigation Bar (Reused from Home Page) --- */
+        .header {
+            background-color: var(--secondary-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+        }
+        .logo span {
+            margin-right: 8px;
+            font-size: 28px;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s;
+            color: var(--text-light);
+        }
+        .nav-links .active {
+            color: var(--accent-yellow);
+        }
+
+        .nav-icons a {
+            margin-left: 20px;
+            font-size: 20px;
+            color: var(--text-light);
+        }
+
+        /* --- Main Content Section --- */
+        .main-content {
+            padding: 40px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--accent-yellow);
+            text-align: center;
+        }
+
+        /* --- Movie Listing and Showtimes Structure --- */
+        .movie-list-full {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .movie-entry {
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .movie-poster-large {
+            width: 200px; /* Fixed width for the poster */
+            height: 300px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #333;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .movie-details {
+            flex-grow: 1;
+        }
+
+        .movie-details h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .movie-details .info {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        /* --- Showtimes Container --- */
+        .showtimes-grid {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive columns */
+            gap: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+
+        .showtime-category {
+            padding: 10px;
+            border-left: 3px solid var(--accent-yellow);
+        }
+
+        .showtime-category h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .time-button {
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            background-color: var(--primary-bg);
+            color: var(--accent-yellow);
+            border: 1px solid var(--accent-yellow);
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .time-button:hover {
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            .movie-entry {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 20px;
+            }
+            .movie-poster-large {
+                width: 100%;
+                max-width: 250px;
+                height: 375px;
+            }
+            .showtimes-grid {
+                grid-template-columns: 1fr; /* Stack showtimes vertically on small screens */
+            }
+            .movie-details h2 {
+                text-align: center;
+            }
+
+
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span>🍿</span>POPCORN
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#" class="active">Now Showing</a>
+            <a href="{% url 'coming_soon' %}">Coming Soon</a>
+
+        </nav>
+
+        <div class="nav-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-title">Today's Showtimes</h1>
+
+        <div class="movie-list-full">
+            {% for movie in movies %}
+            <div class="movie-entry">
+
+                <div class="movie-poster-large"
+                     style="background-image: url('{{ movie.poster }}');">
+                </div>
+                <div class="movie-details">
+                    <h2>{{ movie.title }}</h2>
+                    <p class="info">
+                        {{ movie.genre }} | {{ movie.duration }} | Rating: ⭐ {{ movie.rating }}
+                    </p>
+                    <p class="info">{{ movie.description }}</p>
+
+
+                   <div class="showtimes-grid">
+    {% for show in movie.showtimes.all %}
+        <div class="showtime-category">
+            <h3>{{ show.category }}</h3>
+
+            <a href="{% url 'book_ticket' show.id %}"
+               class="time-button">
+                {{ show.time }}
+            </a>
+        </div>
+    {% empty %}
+        <p class="info">No showtimes available</p>
+    {% endfor %}
+</div>
+
+
+                </div>
+            </div>
+            {% empty %}
+            <p>No movies currently showing.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Styling and Background --- */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #121212; /* Deep Charcoal Black */
+            color: #f0f0f0; /* Light Gray Text */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><circle cx="50" cy="50" r="45" fill="none" stroke="%23ffc300" stroke-width="2" /><path d="M50 5 L70 95 L30 95 Z" fill="%23ffc300" opacity="0.5"/></svg>'); /* Abstract Cinematic background placeholder */
+            background-size: cover;
+        }
+
+        /* --- Login Container Styling --- */
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 30px;
+            background-color: #1e1e1e; /* Slightly lighter background for the form box */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* --- Logo and Header --- */
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffc300; /* Popcorn Yellow */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 32px;
+            /* Placeholder for a stylized popcorn icon */
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        /* --- Input Fields --- */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px;
+            background-color: transparent;
+            border: 1px solid #444; /* Light gray border */
+            border-radius: 8px;
+            color: #f0f0f0;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #ffc300; /* Popcorn Yellow on focus */
+            outline: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        /* --- Main Login Button --- */
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background-color: #ffc300; /* Popcorn Yellow */
+            border: none;
+            border-radius: 8px;
+            color: #121212; /* Dark text on bright button */
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #e5b000; /* Slightly darker yellow on hover */
+            box-shadow: 0 4px 15px rgba(255, 195, 0, 0.4);
+        }
+
+        /* --- Utility and OR Separator --- */
+        .forgot-password {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: #ffc300;
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #444;
+        }
+
+        .separator:not(:empty)::before {
+            margin-right: .5em;
+        }
+
+        .separator:not(:empty)::after {
+            margin-left: .5em;
+        }
+
+        /* --- Social Login Buttons --- */
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+
+        .social-btn:hover {
+            opacity: 0.9;
+        }
+
+        .social-btn i {
+            margin-right: 8px;
+        }
+
+        .google-btn {
+            background-color: #4285F4; /* Google Blue */
+            color: white;
+        }
+
+        .facebook-btn {
+            background-color: #1877F2; /* Facebook Blue */
+            color: white;
+        }
+
+        /* --- Sign Up Link --- */
+        .signup-link {
+            font-size: 15px;
+            color: #aaa;
+        }
+
+        .signup-link a {
+            color: #ffc300; /* Popcorn Yellow for emphasis */
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .signup-link a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <span class="logo-icon">🍿</span> POPCORN
+        </div>
+
+        <h3>Welcome  to  the  Movie  World !</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-login">Log In</button>
+        </form>
+
+
+        <a href="#" class="forgot-password">Forgot Password?</a>
+
+        <div class="separator">OR</div>
+
+        <div class="social-login">
+            <button class="social-btn google-btn" onclick="alert('Google login coming soon!')">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+            <button class="social-btn facebook-btn" onclick="alert('Facebook login coming soon!')">
+                <i class="fab fa-facebook-f"></i> Continue with Facebook
+            </button>
+        </div>
+
+        <p class="signup-link">Don't have an account? {% load static %}<a href="{% url 'signup' %}">Sign Up</a></p>
+
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const toggleIcon = document.querySelector('.password-toggle i');
+
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
+
+</body>
+</html>

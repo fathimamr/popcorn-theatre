@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Theatre - Payment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- General Variables and Reset --- */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-yellow: #ffc300;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+            --color-success: #5cb85c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* --- Header (Minimal) --- */
+        .header {
+            background-color: var(--secondary-bg);
+            padding: 15px 5%;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+
+        /* --- Main Content and Wrapper --- */
+        .main-content {
+            padding: 40px 5%;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* --- Left Side: Booking Summary --- */
+        .summary-panel {
+            flex: 1;
+            background-color: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            height: fit-content;
+        }
+
+        .summary-panel h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--accent-yellow);
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #2a2a2a;
+            font-size: 16px;
+        }
+        .summary-item .label {
+            color: var(--text-gray);
+        }
+        .summary-item .value {
+            font-weight: 600;
+        }
+
+        .total-price-final {
+            padding: 15px 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--color-success);
+            border-top: 2px solid var(--accent-yellow);
+            margin-top: 15px;
+        }
+        .total-price-final .value {
+            color: var(--text-light);
+        }
+
+        /* --- Right Side: Payment Form --- */
+        .payment-panel {
+            flex: 2;
+        }
+
+        .payment-panel h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .payment-options {
+            margin-bottom: 30px;
+        }
+
+        .option-tab {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #333;
+            color: var(--text-light);
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        .option-tab.active {
+            background-color: var(--accent-yellow);
+            color: var(--primary-bg);
+        }
+
+        .card-form, .upi-form {
+            background-color: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 0 10px 10px 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-row > div {
+            flex: 1;
+        }
+
+        /* --- Pay Button --- */
+        .btn-pay {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background-color: var(--color-success);
+            color: var(--primary-bg);
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-pay:hover {
+            background-color: #4cae4c;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .summary-panel, .payment-panel {
+                flex: none;
+                width: 100%;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .form-row > div {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const upiForm = document.getElementById("upiForm");
+    const cardForm = document.getElementById("cardForm");
+
+    if (upiForm) {
+        upiForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            window.location.href =
+                "{% url 'success_payment' %}?total_amount={{ total_amount }}&mode=UPI";
+        });
+    }
+
+    if (cardForm) {
+        cardForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            window.location.href =
+                "{% url 'success_payment' %}?total_amount={{ total_amount }}&mode=Card";
+        });
+    }
+
+});
+</script>
+
+</script>
+
+
+<body>
+
+    <header class="header">
+        <div class="logo">🍿 POPCORN</div>
+    </header>
+
+    <main class="main-content">
+
+        <div class="summary-panel">
+            <h2><i class="fas fa-file-invoice-dollar"></i> Booking Summary</h2>
+
+            <div class="summary-item">
+                <span class="label">Movie / Show:</span>
+                <span class="value">{{ movie_title }} </span>
+            </div>
+            <div class="summary-item">
+                <span class="label">Time :</span>
+                <span class="value">{{ show_time }} </span>
+
+            </div>
+            <div class="summary-item">
+                <span class="label">Date :</span>
+                <span class="value">{{ show_date }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="label">Tickets:</span>
+                <span class="value">{{ ticket_count }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="label">Seats:</span>
+                <span class="value">{{ selected_seats }}</span>
+            </div>
+
+
+            <div class="summary-item total-price-final">
+                <span class="label">GRAND TOTAL:</span>
+                <span class="value">{{ total_amount }}₹</span>
+            </div>
+
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 20px;">
+                <i class="fas fa-lock" style="color: var(--color-success);"></i> Your payment is secured by SSL encryption.
+            </p>
+        </div>
+
+        <div class="payment-panel">
+            <h2>Select Payment Method</h2>
+
+            <div class="payment-options">
+                <div class="option-tab active" data-target="card">Credit / Debit Card</div>
+                <div class="option-tab" data-target="upi">UPI / QR Code</div>
+            </div>
+
+            <div class="card-form payment-method-content" id="card">
+    <form id="cardForm">
+        <div class="input-group">
+            <label>Card Number</label>
+            <input type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>Name on Card</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group">
+                <label>Expiry</label>
+                <input type="text" placeholder="MM/YY" required>
+            </div>
+            <div class="input-group">
+                <label>CVV</label>
+                <input type="password" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-pay">
+            <i class="fas fa-credit-card"></i> Pay ₹ {{ total_amount }}
+        </button>
+    </form>
+</div>
+
+
+           <div class="upi-form payment-method-content" id="upi" style="display: none;">
+    <form id="upiForm">
+        <div class="input-group">
+            <label>Enter UPI ID</label>
+            <input type="text" required>
+        </div>
+
+        <button type="submit" class="btn-pay">
+            <i class="fas fa-mobile-alt"></i> Proceed with UPI
+        </button>
+    </form>
+</div>
+
+
+        </div>
+    </main>
+
+    <script>
+        const tabs = document.querySelectorAll('.option-tab');
+        const contents = document.querySelectorAll('.payment-method-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetId = tab.getAttribute('data-target');
+
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Hide all content sections
+                contents.forEach(content => content.style.display = 'none');
+
+                // Show the target content section
+                document.getElementById(targetId).style.display = 'block';
+            });
+        });
+
+        // Ensure the initial total price matches the button text
+
+    </script>
+
+</body>
+</html>
